@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Tokens «Marea que ordena» (tema oscuro fijo para la demo) */
+:root {
+  --background: #002a29;
+  --background-secondary: #063b3a;
+  --foreground: #e3e8f2;
+  --muted-foreground: #8b93a9;
+
+  --primary: #007a79;
+  --primary-foreground: #ffffff;
+  --primary-glow: rgba(0, 122, 121, 0.35);
+
+  --secondary: #0a3f3e;
+  --secondary-foreground: #aeb6ca;
+
+  --accent: #007a79;
+  --accent-foreground: #ffffff;
+
+  --sand: #976f4f;
+
+  --muted: #052e2d;
+  --ring: #007a79;
+
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-hover: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-hover: rgba(255, 255, 255, 0.2);
+  --glass-blur: 16px;
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  --module-ingeniero: #f0a500;
+  --module-dev: #00d4aa;
+  --module-dev-glow: rgba(0, 212, 170, 0.25);
+
+  --gradient-hero: radial-gradient(ellipse at 20% 50%, rgba(0, 122, 121, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(151, 111, 79, 0.1) 0%, transparent 50%);
+
+  --radius: 1rem;
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--ring);
+  --radius: var(--radius);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--background);
+  background-image: var(--gradient-hero);
+  color: var(--foreground);
+  min-height: 100dvh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+@media (hover: hover) {
+  .glass:hover {
+    background: var(--glass-bg-hover);
+  }
+}

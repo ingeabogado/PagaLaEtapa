@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: paga_etapa_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: paga
+      POSTGRES_PASSWORD: paga
+      POSTGRES_DB: paga_etapa
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - paga_etapa_data:/var/lib/postgresql/data
+
+volumes:
+  paga_etapa_data:
